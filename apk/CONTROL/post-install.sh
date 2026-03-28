@@ -22,7 +22,7 @@ chown -R root:root ${APKG_PKG_DIR}
 
 # Download
 # ========
-APKG_TAR_FILE=/tmp/prometheus.tar.xz
+APKG_TAR_FILE=/tmp/prometheus-node-exporter.tar.xz
 URL="https://github.com/prometheus/node_exporter/releases/download/v${APKG_PKG_SHORT_VER}/node_exporter-${APKG_PKG_SHORT_VER}.linux-amd64.tar.gz"
 wget --progress none -O ${APKG_TAR_FILE} "${URL}" || exit 1
 

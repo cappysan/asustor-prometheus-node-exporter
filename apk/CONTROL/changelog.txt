@@ -4,8 +4,14 @@ Changes relevant to the users of Cappysan's Asustor Prometheus APK are documente
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.10.2-r3 - 2026-03-28
 
-## 1.10.2-r1 - 2026-03-28
+### Changes
+
+- Fix paths
+
+
+## 1.10.2-r2 - 2026-03-28
 
 ### Added
 
