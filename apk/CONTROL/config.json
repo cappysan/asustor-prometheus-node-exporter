@@ -1,0 +1,31 @@
+{
+  "general": {
+    "architecture": "x86-64",
+    "conflicts": [],
+    "depends": [],
+    "email": "julien@cappysan.dev",
+    "firmware": "5.0.0",
+    "maintainer": "Cappysan",
+    "name": "prometheus-node-exporter",
+    "package": "cappysan-prometheus-node-exporter",
+    "version": "1.10.2-r1",
+    "developer": "prometheus.io",
+    "website": "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
+  },
+  "register": {
+    "share-folder": [
+      {
+        "name": "Configuration",
+        "description": "Application configuration"
+      }
+    ],
+    "boot-priority": {
+      "comment": "system apache starts at 1, our apache starts at 70",
+      "start-order": 5,
+      "stop-order": 95
+    },
+    "port": [
+      9100
+    ]
+  }
+}
