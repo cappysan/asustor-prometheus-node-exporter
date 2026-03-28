@@ -16,7 +16,7 @@ license = "MIT"
 
 [project.urls]
 
-Homepage = "https://gitlab.com/cappysan/asustor/prometheus-node-explorer"
+Homepage = "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
 
 
 
@@ -65,9 +65,9 @@ first_value = "1"
 [[tool.bumpversion.files]]
 filename = "apk/CONTROL/config.json"
 
-# .answers.yml contains the current version in "version"/"scaffold.version"
-[[tool.bumpversion.files]]
-filename = ".answers.yml"
+# # .answers.yml contains the current version in "version"/"scaffold.version"
+# [[tool.bumpversion.files]]
+# filename = ".answers.yml"
 
 # pyproject.toml contains the current version in "tool.bumpversion.current_version"
 [[tool.bumpversion.files]]

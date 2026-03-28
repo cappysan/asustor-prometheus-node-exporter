@@ -1,4 +1,4 @@
-# Cappysan's Asustor Prometheus Node Explorer APK
+# Cappysan's Asustor Prometheus Node Exporter APK
 
 Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written in Go with pluggable metric collectors.
 
@@ -50,6 +50,6 @@ Please refer to the upstream software documentation for details on their respect
 
   * Cappysan's Asustor Home Lab: [https://blog.cappysan.dev/asustor/](https://blog.cappysan.dev/asustor/)
   * Cappysan's Asustor APKs: [https://asustor.cappysan.dev/](https://asustor.cappysan.dev/)
-  * GitLab: [https://gitlab.com/cappysan/asustor/prometheus-node-explorer](https://gitlab.com/cappysan/asustor/prometheus-node-explorer)
-  * GitHub: [https://github.com/cappysan/asustor-prometheus-node-explorer](https://github.com/cappysan/asustor-prometheus-node-explorer)
+  * GitLab: [https://gitlab.com/cappysan/asustor/prometheus-node-exporter](https://gitlab.com/cappysan/asustor/prometheus-node-exporter)
+  * GitHub: [https://github.com/cappysan/asustor-prometheus-node-exporter](https://github.com/cappysan/asustor-prometheus-node-exporter)
   * Discord: [https://discord.gg/SsY3CAdp4Q](https://discord.gg/SsY3CAdp4Q)
