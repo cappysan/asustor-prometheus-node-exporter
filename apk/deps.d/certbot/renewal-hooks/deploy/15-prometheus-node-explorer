@@ -3,7 +3,9 @@
 
 . /usr/local/AppCentral/cappysan-prometheus-node-exporter/.env.install
 
-export CERTBOT_RELOAD=0
-${APKG_PKG_DIR}/CONTROL/start-stop.sh restart
+if test -f "${APKG_PKG_DIR}/active"; then
+  export CERTBOT_RELOAD=0
+  ${APKG_PKG_DIR}/CONTROL/start-stop.sh restart
+fi
 
 exit 0
