@@ -2,15 +2,34 @@
   "general": {
     "architecture": "x86-64",
     "conflicts": [],
-    "depends": [],
+    "depends": [
+      "python3(>=3.10.0)"
+    ],
     "email": "julien@cappysan.dev",
     "firmware": "5.0.0",
     "maintainer": "Cappysan",
     "name": "prometheus-node-exporter",
     "package": "cappysan-prometheus-node-exporter",
-    "version": "1.10.2-r4",
-    "developer": "prometheus.io",
+    "version": "1.11.1-r14",
+    "developer": "Cappysan",
     "website": "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
+  },
+  "adm-desktop": {
+    "app": {
+      "type": "internal",
+      "js": [
+        "node_exporter.js"
+      ],
+      "css": [
+        "node_exporter.css"
+      ],
+      "module": "AS.ARC.apps.node_exporter.main",
+      "langTag": "NODE_EXPORTER"
+    },
+    "privilege": {
+      "accessible": "administrators",
+      "customizable": false
+    }
   },
   "register": {
     "share-folder": [
@@ -20,9 +39,9 @@
       }
     ],
     "boot-priority": {
-      "comment": "system apache starts at 1, our apache starts at 70",
-      "start-order": 5,
-      "stop-order": 95
+      "x-comment": "system apache starts at 1, our apache starts at 70",
+      "start-order": 80,
+      "stop-order": 20
     },
     "port": [
       9100

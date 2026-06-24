@@ -1,13 +1,17 @@
 #!/usr/bin/env sh
 # SPDX-License-Identifier: MIT
 #
+# ------------------------------------------------------------------------------
 . /usr/local/AppCentral/cappysan-prometheus-node-exporter/.env.install
 cd ${APKG_PKG_DIR:-/nonexistent} || exit 1
-. ${APKG_PKG_DIR}/env
-
+if test -f ${APKG_PKG_DIR}/env; then
+  . ${APKG_PKG_DIR}/env
+fi
+# ------------------------------------------------------------------------------
 export PID_FILE=/var/run/prometheus-node-exporter.pid
-if test -f ${HOME}/env; then
-  source ${HOME}/env
+
+if test -f ${APKG_CFG_DIR}/env; then
+  . ${APKG_CFG_DIR}/env
 fi
 
 # Force defaults if values are missing
@@ -19,7 +23,7 @@ case $1 in
     logger "[${WHAT}] Starting daemon..."
     touch "${APKG_PKG_DIR}/active"
     ./CONTROL/start-hook.sh
-    start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "./node_exporter" -- \
+    start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/node_exporter" -- \
        --web.listen-address=${LISTEN_ADDRESS} \
        --web.config.file="${WEBCONFIG_FILE}" \
        ${CMDLINE_APPEND}
@@ -39,8 +43,15 @@ case $1 in
     ./CONTROL/start-stop.sh start
     ;;
 
+  reload)
+    if test -f "${APKG_PKG_DIR}/active"; then
+      logger "[${WHAT}] Reloading daemon..."
+      ./CONTROL/start-stop.sh restart
+    fi
+    ;;
+
   *)
-    echo "usage: $0 {start|stop|restart}"
+    echo "usage: $0 {start|stop|restart|reload}"
     exit 1
     ;;
 esac

@@ -1,26 +1,5 @@
 # Changelog
 
-Changes relevant to the users of Cappysan's Asustor Prometheus APK are documented here.
+Changes relevant to the users of Cappysan's Asustor Node Exporter APK are documented here.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
-
-
-## 1.10.2-r4 - 2026-03-31
-
-### Changes
-
-- Restart only if active
-
-
-## 1.10.2-r3 - 2026-03-28
-
-### Changes
-
-- Fix paths
-
-
-## 1.10.2-r2 - 2026-03-28
-
-### Added
-
-- Initial release

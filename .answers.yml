@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: MIT
+#
+---
+# The following file enables recreating a templated output dir by executing:
+#   mk-scaffold clone "https://gitlab.com/cappysan/scaffolds/asustor-template" --input-file .answers.yml --output-dir output
+answers:
+  - include: "~/.config/scaffold/answers.yml"
+    optional: True
+
+  - author: "Julien Lecomte"
+  - email: "julien@cappysan.dev"
+
+  - project_name: "prometheus-node-exporter"
+  - project_slug: "cappysan-prometheus-node-exporter"
+  - project_url: "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
+  - project_description: "Prometheus exporter for hardware and OS metrics exposed by Linux."
+
+  - has_documentation: False
+  - documentation_url: ""
+
+  - has_ci: True
+  - has_pages: False
+  - has_releases: True
+
+  - has_precommit: True
+  - has_precommit_codespell: True
+  - has_precommit_nitpick: False
+
+  - license: "MIT"
+  - version: "1.11.1-r14"
+  - version_style: "semver-rev"
+  - copyright_string: "Cappysan, Julien Lecomte, and contributors"
+
+  - keep_placeholders: False
+
+  - template_url: "https://gitlab.com/cappysan/scaffolds/asustor-template"
+  - template_version: "1.11.1-r14"
+
+  - creation_year: "2025"
+  - last_update: "2026-06-23 09:28:53"
+
+  - maintainer: "Cappysan"
+  - developer: "Cappysan"
+
+  - app_name: "prometheus-node-exporter"
+  - git_name: "node-exporter"
+  - cfg_name: "prometheus-node-exporter"
+  - ui_name: "node_exporter"
+  - cappysan_name: "cappysan-prometheus-node-exporter"
+  - asustor_name: "asustor-prometheus-node-exporter"
+
+  - apk_description: "Asustor Node Exporter"
+  - has_adm_desktop: True
+  - architecture: x86-64
+
+  # Items without visible questions:
+  - depends: '"python3(>=3.10.0)"'
+  - adm_desktop_customizable: False
+  - boot_priority_start: 80
+  - boot_priority_stop: 20
+  - has_upstream: True
+  - has_docker: False
+  - port: 9100

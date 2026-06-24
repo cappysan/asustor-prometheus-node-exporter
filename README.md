@@ -1,8 +1,10 @@
-# Cappysan's Asustor Prometheus Node Exporter APK
+# Cappysan's Asustor Node Exporter APK
 
-Prometheus exporter for hardware and OS metrics exposed by *NIX kernels, written in Go with pluggable metric collectors.
+Prometheus exporter for hardware and OS metrics exposed by Linux.
+
 
 This package does not require docker.
+
 
 ## Table of contents
 1. [Installation](#installation)  
@@ -11,7 +13,6 @@ This package does not require docker.
 4. [License](#license)  
 5. [Links](#links)  
 
-
 ## Installation <a name="installation"></a>
 
 The APK application is available as a GitLab release, and on [https://asustor.cappysan.dev/](https://asustor.cappysan.dev/)
@@ -19,9 +20,7 @@ The APK application is available as a GitLab release, and on [https://asustor.ca
 
 ## Usage <a name="usage"></a>
 
-In brief, modify the files in "/share/Configuration/prometheus" to your liking and restart the service.
-
-More documentation can be found at [https://blog.cappysan.dev/asustor/](https://blog.cappysan.dev/asustor/)
+Documentation can be found at [https://blog.cappysan.dev/asustor/](https://blog.cappysan.dev/asustor/) and [https://gitlab.com/cappysan/asustor/node-exporter](https://gitlab.com/cappysan/asustor/node-exporter).
 
 
 ## Support & Sponsorship <a name="support"></a>
@@ -43,13 +42,14 @@ Your support ensures these projects continue to improve, expand, and remain free
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
+
 Please refer to the upstream software documentation for details on their respective licenses.
 
 
 ## Links <a name="links"></a>
 
-  * Cappysan's Asustor Home Lab: [https://blog.cappysan.dev/asustor/](https://blog.cappysan.dev/asustor/)
-  * Cappysan's Asustor APKs: [https://asustor.cappysan.dev/](https://asustor.cappysan.dev/)
-  * GitLab: [https://gitlab.com/cappysan/asustor/prometheus-node-exporter](https://gitlab.com/cappysan/asustor/prometheus-node-exporter)
-  * GitHub: [https://github.com/cappysan/asustor-prometheus-node-exporter](https://github.com/cappysan/asustor-prometheus-node-exporter)
+  * Cappysan's Asustor Tutorials & Procedures: [https://blog.cappysan.dev/asustor/index.html](https://blog.cappysan.dev/asustor/index.html)
+  * Cappysan's Asustor APKs website: [https://asustor.cappysan.dev/](https://asustor.cappysan.dev/)
+  * GitLab: [https://gitlab.com/cappysan/asustor/node-exporter](https://gitlab.com/cappysan/asustor/node-exporter)
+  * GitHub: [https://github.com/cappysan/asustor-node-exporter](https://github.com/cappysan/asustor-node-exporter)
   * Discord: [https://discord.gg/SsY3CAdp4Q](https://discord.gg/SsY3CAdp4Q)
