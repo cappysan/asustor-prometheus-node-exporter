@@ -10,7 +10,7 @@
     "maintainer": "Cappysan",
     "name": "prometheus-node-exporter",
     "package": "cappysan-prometheus-node-exporter",
-    "version": "1.11.1-r14",
+    "version": "1.11.1-r15",
     "developer": "Cappysan",
     "website": "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
   },
