@@ -46,7 +46,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 fields: ['title', 'tabId'],
                 data: [
                     [_S('NODE_EXPORTER', 'TAB_SETTINGS'),       'settings'],
-                    [_S('NODE_EXPORTER', 'TAB_CONFIGURATION'),  'configuration']
+                    [_S('NODE_EXPORTER', 'TAB_WEB_CONFIGURATION'),  'configuration']
                 ]
             }),
             hideHeaders: true,
@@ -56,7 +56,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 flex:     1,
                 renderer: function (v, metadata, record) {
                     var icons = {
-                        settings:      AS.ARC.util.fixDc('/apps/cappysan-prometheus-node-exporter/images/icon-app-task.png'),
+                        settings:      AS.ARC.util.fixDc('/apps/cappysan-apache/images/icon-fn-settings.png'),
                         configuration: AS.ARC.util.fixDc('/apps/cappysan-prometheus-node-exporter/images/icon-fn-configuration.png')
                     };
                     var iconUrl = icons[record.data.tabId] || icons.settings;
@@ -92,7 +92,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 fn.win.el.unmask();
                 cardPanel.removeAll();
                 if (tabId === 'settings')       { fn.renderSettingsTab(cardPanel, json); }
-                if (tabId === 'configuration')  { fn.renderConfigurationTab(cardPanel, json); }
+                if (tabId === 'configuration')  { fn.renderWebConfigurationTab(cardPanel, json); }
             },
             failure: function (json) {
                 fn.win.el.unmask();
@@ -195,21 +195,59 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
         });
     },
 
-    /* ── Configuration tab ───────────────────────────────────────────────── */
-    renderConfigurationTab: function (cardPanel, json) {
-        var fn = this;
+    /* ── Web Configuration tab ──────────────────────────────────────────── */
+    renderWebConfigurationTab: function (cardPanel, json) {
+        var fn         = this,
+            labelWidth = 200;
 
         cardPanel.add(Ext.create('Ext.panel.Panel', {
             cls:        'as-page-panel app-cappysan-node-exporter',
             border:     false,
-            layout:     'fit',
+            layout:     'anchor',
+            autoScroll: true,
+            defaults:   { anchor: '100%' },
             items: [{
-                xtype:  'textarea',
-                itemId: 'webYmlEditor',
-                cls:    'node-exporter-web-yml-editor',
-                value:  json.web_yml || '',
-                grow:   false,
-                border: false
+                xtype:    'fieldset',
+                title:    _S('NODE_EXPORTER', 'SECTION_TLS'),
+                defaults: { anchor: '100%', msgTarget: AS.ARC.config.msgTarget },
+                items: [{
+                    xtype:      'checkbox',
+                    fieldLabel: AS.ARC.util.fontToBold(_S('NODE_EXPORTER', 'LABEL_ENABLE_TLS')),
+                    labelWidth: labelWidth,
+                    itemId:     'webTlsEnabled',
+                    checked:    (json.tls_enabled === true || json.tls_enabled === 'true')
+                }]
+            }, {
+                xtype:    'fieldset',
+                title:    _S('NODE_EXPORTER', 'SECTION_RATE_LIMIT'),
+                defaults: { anchor: '100%', msgTarget: AS.ARC.config.msgTarget },
+                items: [{
+                    xtype:      'numberfield',
+                    fieldLabel: AS.ARC.util.fontToBold(_S('NODE_EXPORTER', 'LABEL_RL_INTERVAL')),
+                    labelWidth: labelWidth,
+                    itemId:     'webRlInterval',
+                    value:      (json.rl_interval !== undefined && json.rl_interval !== null) ? json.rl_interval : 1,
+                    minValue:   0,
+                    maxValue:   60,
+                    allowDecimals: false
+                }, {
+                    xtype:  'displayfield',
+                    value:  _S('NODE_EXPORTER', 'HELP_RL_INTERVAL'),
+                    margin: '0 0 6 ' + (labelWidth + 5)
+                }, {
+                    xtype:      'numberfield',
+                    fieldLabel: AS.ARC.util.fontToBold(_S('NODE_EXPORTER', 'LABEL_RL_BURST')),
+                    labelWidth: labelWidth,
+                    itemId:     'webRlBurst',
+                    value:      (json.rl_burst !== undefined && json.rl_burst !== null) ? json.rl_burst : 10,
+                    minValue:   0,
+                    maxValue:   999,
+                    allowDecimals: false
+                }, {
+                    xtype:  'displayfield',
+                    value:  _S('NODE_EXPORTER', 'HELP_RL_BURST'),
+                    margin: '0 0 6 ' + (labelWidth + 5)
+                }]
             }],
             dockedItems: [{
                 xtype: 'toolbar',
@@ -226,23 +264,27 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                     {
                         xtype:   'button',
                         text:    _S('COMMON', 'APPLY'),
-                        handler: function () { fn.saveConfigurationTab(); }
+                        handler: function () { fn.saveWebConfigurationTab(); }
                     }
                 ]
             }]
         }));
     },
 
-    saveConfigurationTab: function () {
-        var fn     = this,
-            editor = fn.win.down('#webYmlEditor');
+    saveWebConfigurationTab: function () {
+        var fn       = this,
+            tlsChk   = fn.win.down('#webTlsEnabled'),
+            interval = fn.win.down('#webRlInterval'),
+            burst    = fn.win.down('#webRlBurst');
 
         fn.win.el.mask(_S('COMMON', 'APPLYING'));
         AS.ARC.ajax({
             url:    AS.ARC.util.getApiUrlWithSid(fn.apiUrl, { act: 'set', tab: 'configuration' }),
             method: 'post',
             params: {
-                web_yml: editor ? editor.getValue() : ''
+                tls_enabled: tlsChk   ? (tlsChk.getValue() ? '1' : '0') : '0',
+                rl_interval: interval ? String(interval.getValue())      : '1',
+                rl_burst:    burst    ? String(burst.getValue())         : '10'
             },
             success: function () {
                 fn.win.el.unmask();
@@ -268,7 +310,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 itemId: 'westPanel',
                 cls:    'as-selector-panel',
                 border: false,
-                width:  170,
+                width:  190,
                 layout: 'fit',
                 items:  [fn.getNavGrid()]
             }, {

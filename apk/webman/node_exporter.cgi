@@ -102,14 +102,30 @@ PYEOF
             configuration)
                 export _WEB_YML="$WEB_YML"
                 RESULT=$("$PYTHON" - << 'PYEOF'
-import json, os
+import json, os, re
+
 path = os.environ.get('_WEB_YML', '')
 try:
     with open(path) as f:
         content = f.read()
 except Exception:
     content = ''
-print(json.dumps({'success': True, 'web_yml': content}))
+
+cert_uncommented = bool(re.search(r'(?m)^[ \t]+cert_file:', content))
+key_uncommented  = bool(re.search(r'(?m)^[ \t]+key_file:', content))
+tls_enabled = cert_uncommented and key_uncommented
+
+rl_interval = 1
+m = re.search(r'(?m)^\s*interval:\s*"?(\d+)', content)
+if m:
+    rl_interval = int(m.group(1))
+
+rl_burst = 10
+m = re.search(r'(?m)^\s*burst:\s*(\d+)', content)
+if m:
+    rl_burst = int(m.group(1))
+
+print(json.dumps({'success': True, 'tls_enabled': tls_enabled, 'rl_interval': rl_interval, 'rl_burst': rl_burst}))
 PYEOF
 )
                 printf 'Content-Type: application/json\r\n\r\n'
@@ -185,13 +201,52 @@ PYEOF
                 ;;
 
             configuration)
-                WEB_YML_CONTENT=$(get_param web_yml)
-                export _WEB_YML="$WEB_YML"
-                export _WEB_YML_CONTENT="$WEB_YML_CONTENT"
+                TLS_ENABLED=$(get_param tls_enabled)
+                RL_INTERVAL=$(get_param rl_interval)
+                RL_BURST=$(get_param rl_burst)
+                export _WEB_YML="$WEB_YML" _TLS_ENABLED="$TLS_ENABLED" _RL_INTERVAL="$RL_INTERVAL" _RL_BURST="$RL_BURST"
                 "$PYTHON" - << 'PYEOF'
-import os
-path = os.environ.get('_WEB_YML', '')
-content = os.environ.get('_WEB_YML_CONTENT', '')
+import os, re
+
+path        = os.environ.get('_WEB_YML', '')
+tls_enabled = os.environ.get('_TLS_ENABLED', '0') == '1'
+try:
+    rl_interval = int(os.environ.get('_RL_INTERVAL', '1'))
+except ValueError:
+    rl_interval = 1
+try:
+    rl_burst = int(os.environ.get('_RL_BURST', '10'))
+except ValueError:
+    rl_burst = 10
+
+try:
+    with open(path) as f:
+        content = f.read()
+except Exception:
+    content = ''
+
+def toggle_tls_line(content, key, enabled):
+    pattern = re.compile(r'(?m)^([ \t]*)#?([ \t]*)(' + re.escape(key) + r':[ \t]*.+)$')
+    def replacer(m):
+        indent = m.group(1) + m.group(2)
+        rest   = m.group(3)
+        return indent + rest if enabled else indent + '# ' + rest
+    return pattern.sub(replacer, content)
+
+content = toggle_tls_line(content, 'cert_file', tls_enabled)
+content = toggle_tls_line(content, 'key_file',  tls_enabled)
+
+content = re.sub(
+    r'(?m)^(\s*interval:\s*)"?\d+s?"?',
+    lambda m: m.group(1) + '"%ds"' % rl_interval if rl_interval > 0 else m.group(1) + '"0"',
+    content
+)
+content = re.sub(
+    r'(?m)^(\s*burst:\s*)\d+',
+    lambda m: m.group(1) + str(rl_burst),
+    content
+)
+
 with open(path, 'w') as f:
     f.write(content)
 PYEOF
