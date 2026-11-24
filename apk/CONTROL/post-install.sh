@@ -22,6 +22,13 @@ fi
 chown -R root:root ${APKG_PKG_DIR}
 
 
+# User
+# ====
+if ! id "${APKG_USER}" >/dev/null 2>&1; then
+  useradd -r -M -s /sbin/nologin -d ${APKG_CFG_DIR} -g ${APKG_GROUP} ${APKG_USER}
+fi
+
+
 # Download
 # ========
 APKG_TAR_FILE=/tmp/prometheus-node-exporter.tar.xz
@@ -30,6 +37,7 @@ wget --progress none -O ${APKG_TAR_FILE} "${URL}" || exit 1
 
 # Replace application by new application
 tar --strip-components=1 -vxf ${APKG_TAR_FILE} -C "${APKG_PKG_DIR}"/ || exit 1
+mv -f "${APKG_PKG_DIR}"/node_exporter "${APKG_PKG_DIR}"/prometheus-node-exporter || exit 1
 rm -f ${APKG_TAR_FILE}
 
 

@@ -23,7 +23,7 @@ case $1 in
     logger "[${WHAT}] Starting daemon..."
     touch "${APKG_PKG_DIR}/active"
     ./CONTROL/start-hook.sh
-    start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/node_exporter" -- \
+    start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/prometheus-node-exporter" -- \
        --web.listen-address=${LISTEN_ADDRESS} \
        --web.config.file="${WEBCONFIG_FILE}" \
        ${CMDLINE_APPEND}
@@ -44,9 +44,11 @@ case $1 in
     ;;
 
   reload)
+    # node_exporter has no reload signal. The TLS certificate is read on
+    # each connection, so refreshing the certificate files is enough.
     if test -f "${APKG_PKG_DIR}/active"; then
-      logger "[${WHAT}] Reloading daemon..."
-      ./CONTROL/start-stop.sh restart
+      logger "[${WHAT}] Reloading certificate..."
+      ./CONTROL/start-hook.sh
     fi
     ;;
 

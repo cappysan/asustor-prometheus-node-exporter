@@ -46,7 +46,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 fields: ['title', 'tabId'],
                 data: [
                     [_S('NODE_EXPORTER', 'TAB_SETTINGS'),       'settings'],
-                    [_S('NODE_EXPORTER', 'TAB_WEB_CONFIGURATION'),  'configuration']
+                    [_S('NODE_EXPORTER', 'TAB_WEB_CONFIGURATION'), 'web-configuration']
                 ]
             }),
             hideHeaders: true,
@@ -56,8 +56,8 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 flex:     1,
                 renderer: function (v, metadata, record) {
                     var icons = {
-                        settings:      AS.ARC.util.fixDc('/apps/cappysan-apache/images/icon-fn-settings.png'),
-                        configuration: AS.ARC.util.fixDc('/apps/cappysan-prometheus-node-exporter/images/icon-fn-configuration.png')
+                        settings:            AS.ARC.util.fixDc('/apps/cappysan-prometheus-node-exporter/images/icon-fn-settings.png'),
+                        'web-configuration': AS.ARC.util.fixDc('/apps/cappysan-prometheus-node-exporter/images/icon-fn-configuration.png')
                     };
                     var iconUrl = icons[record.data.tabId] || icons.settings;
                     return '<div class="fn-block">' +
@@ -92,7 +92,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                 fn.win.el.unmask();
                 cardPanel.removeAll();
                 if (tabId === 'settings')       { fn.renderSettingsTab(cardPanel, json); }
-                if (tabId === 'configuration')  { fn.renderWebConfigurationTab(cardPanel, json); }
+                if (tabId === 'web-configuration') { fn.renderWebConfigurationTab(cardPanel, json); }
             },
             failure: function (json) {
                 fn.win.el.unmask();
@@ -123,15 +123,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                     itemId:     'settingsListenAddress',
                     anchor:     '100%',
                     emptyText:  '0.0.0.0:9100',
-                    value:      json.listen_address || '0.0.0.0:9100'
-                }, {
-                    xtype:      'textfield',
-                    fieldLabel: AS.ARC.util.fontToBold(_S('NODE_EXPORTER', 'LABEL_CMDLINE_APPEND')),
-                    labelWidth: labelWidth,
-                    itemId:     'settingsCmdlineAppend',
-                    anchor:     '100%',
-                    emptyText:  '--no-collector.infiniband --no-collector.wifi --log.level=warn --runtime.gomaxprocs=2',
-                    value:      json.cmdline_append || '--no-collector.infiniband --no-collector.wifi --log.level=warn --runtime.gomaxprocs=2'
+                    value:      json.listen_address || ''
                 }]
             }],
             dockedItems: [{
@@ -158,16 +150,14 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
 
     saveSettingsTab: function () {
         var fn         = this,
-            listenAddr = fn.win.down('#settingsListenAddress'),
-            cmdline    = fn.win.down('#settingsCmdlineAppend');
+            listenAddr = fn.win.down('#settingsListenAddress');
 
         fn.win.el.mask(_S('COMMON', 'APPLYING'));
         AS.ARC.ajax({
             url:    AS.ARC.util.getApiUrlWithSid(fn.apiUrl, { act: 'set', tab: 'settings' }),
             method: 'post',
             params: {
-                listen_address: listenAddr ? (listenAddr.getValue() || '0.0.0.0:9100') : '0.0.0.0:9100',
-                cmdline_append: cmdline    ? cmdline.getValue()    : '--no-collector.infiniband --no-collector.wifi --log.level=warn --runtime.gomaxprocs=2'
+                listen_address: listenAddr ? (listenAddr.getValue() || '0.0.0.0:9100') : '0.0.0.0:9100'
             },
             success: function () {
                 fn.win.el.unmask();
@@ -215,7 +205,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                     fieldLabel: AS.ARC.util.fontToBold(_S('NODE_EXPORTER', 'LABEL_ENABLE_TLS')),
                     labelWidth: labelWidth,
                     itemId:     'webTlsEnabled',
-                    checked:    (json.tls_enabled === true || json.tls_enabled === 'true')
+                    checked:    (json.tls_enabled !== false && json.tls_enabled !== 'false')
                 }]
             }, {
                 xtype:    'fieldset',
@@ -279,16 +269,16 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
 
         fn.win.el.mask(_S('COMMON', 'APPLYING'));
         AS.ARC.ajax({
-            url:    AS.ARC.util.getApiUrlWithSid(fn.apiUrl, { act: 'set', tab: 'configuration' }),
+            url:    AS.ARC.util.getApiUrlWithSid(fn.apiUrl, { act: 'set', tab: 'web-configuration' }),
             method: 'post',
             params: {
-                tls_enabled: tlsChk   ? (tlsChk.getValue() ? '1' : '0') : '0',
+                tls_enabled: tlsChk   ? (tlsChk.getValue() ? '1' : '0') : '1',
                 rl_interval: interval ? String(interval.getValue())      : '1',
                 rl_burst:    burst    ? String(burst.getValue())         : '10'
             },
             success: function () {
                 fn.win.el.unmask();
-                fn.switchTab('configuration');
+                fn.switchTab('web-configuration');
             },
             failure: function (json) {
                 fn.win.el.unmask();
