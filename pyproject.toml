@@ -8,7 +8,7 @@
 dynamic = ["dependencies"]
 
 name = "cappysan-prometheus-node-exporter"
-version = "1.11.1-r19"
+version = "1.11.1-r20"
 authors = [
   {name = "Julien Lecomte", email = "julien@cappysan.dev"}
 ]
@@ -24,7 +24,7 @@ Homepage = "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
 # Other tools
 # ------------------------------------------------------------------------------
 [tool.bumpversion]
-current_version = "1.11.1-r19"
+current_version = "1.11.1-r20"
 
 parse = """(?x)
   (?P<major>0|[1-9]\\d*)\\.
