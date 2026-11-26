@@ -27,14 +27,14 @@ answers:
   - has_precommit_nitpick: False
 
   - license: "MIT"
-  - version: "1.11.1-r20"
+  - version: "1.13.1-r22"
   - version_style: "semver-rev"
   - copyright_string: "Cappysan, Julien Lecomte, and contributors"
 
   - keep_placeholders: False
 
   - template_url: "https://gitlab.com/cappysan/scaffolds/asustor-template"
-  - template_version: "1.11.1-r20"
+  - template_version: "1.11.1-r19"
 
   - creation_year: "2025"
   - last_update: "2026-06-23 09:28:53"

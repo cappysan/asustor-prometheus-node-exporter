@@ -79,10 +79,9 @@ def get_web_configuration():
     except Exception:
         content = ''
 
-    tls_section = bool(re.search(r'(?m)^tls_server_config:', content))
     cert_uncommented = bool(re.search(r'(?m)^[ \t]+cert_file:', content))
     key_uncommented = bool(re.search(r'(?m)^[ \t]+key_file:', content))
-    tls_enabled = tls_section and cert_uncommented and key_uncommented
+    tls_enabled = cert_uncommented and key_uncommented
 
     rl_interval = DEFAULT_RL_INTERVAL
     m = re.search(r'(?m)^\s*interval:\s*"?(\d+)', content)
@@ -162,10 +161,6 @@ def set_web_configuration(params):
             content = f.read()
     except Exception:
         content = ''
-
-    # Previous versions shipped a commented-out tls_server_config section.
-    if tls_enabled:
-        content = re.sub(r'(?m)^#[ \t]*tls_server_config:', 'tls_server_config:', content)
 
     def toggle_tls_line(content, key, enabled):
         pattern = re.compile(r'(?m)^([ \t]*)#?([ \t]*)(' + re.escape(key) + r':[ \t]*.+)$')
