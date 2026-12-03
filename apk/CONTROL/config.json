@@ -10,9 +10,9 @@
     "maintainer": "Cappysan",
     "name": "prometheus-node-exporter",
     "package": "cappysan-prometheus-node-exporter",
-    "version": "1.13.1-r23",
+    "version": "1.13.1-r27",
     "developer": "Cappysan",
-    "website": "https://gitlab.com/cappysan/asustor/prometheus-node-exporter"
+    "website": "https://asustor.cappysan.dev"
   },
   "adm-desktop": {
     "app": {
@@ -32,14 +32,7 @@
     }
   },
   "register": {
-    "share-folder": [
-      {
-        "name": "Configuration",
-        "description": "Application configuration"
-      }
-    ],
     "boot-priority": {
-      "x-comment": "system apache starts at 1, our apache starts at 70",
       "start-order": 80,
       "stop-order": 20
     },

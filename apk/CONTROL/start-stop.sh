@@ -9,20 +9,15 @@ if test -f ${APKG_PKG_DIR}/env; then
 fi
 # ------------------------------------------------------------------------------
 export PID_FILE=/var/run/prometheus-node-exporter.pid
-
-if test -f ${APKG_CFG_DIR}/env; then
-  . ${APKG_CFG_DIR}/env
-fi
-
-# Force defaults if values are missing
-export LISTEN_ADDRESS=${LISTEN_ADDRESS:-0.0.0.0:9100}
-export WEBCONFIG_FILE=${WEBCONFIG_FILE:-${APKG_CFG_DIR}/web.yml}
+export WEBCONFIG_FILE=${APKG_PKG_DIR}/etc/web.yml
 
 case $1 in
   start)
     logger "[${WHAT}] Starting daemon..."
     touch "${APKG_PKG_DIR}/active"
-    ./CONTROL/start-hook.sh
+    ./CONTROL/start-hook.sh || exit 1
+    # LISTEN_ADDRESS, CMDLINE_APPEND, written by the start hook
+    . ${APKG_PKG_DIR}/etc/env
     start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/prometheus-node-exporter" -- \
        --web.listen-address=${LISTEN_ADDRESS} \
        --web.config.file="${WEBCONFIG_FILE}" \
@@ -43,17 +38,8 @@ case $1 in
     ./CONTROL/start-stop.sh start
     ;;
 
-  reload)
-    # node_exporter has no reload signal. The TLS certificate is read on
-    # each connection, so refreshing the certificate files is enough.
-    if test -f "${APKG_PKG_DIR}/active"; then
-      logger "[${WHAT}] Reloading certificate..."
-      ./CONTROL/start-hook.sh
-    fi
-    ;;
-
   *)
-    echo "usage: $0 {start|stop|restart|reload}"
+    echo "usage: $0 {start|stop|restart}"
     exit 1
     ;;
 esac

@@ -4,11 +4,11 @@ _AS_STRINGS = {};
 /*NODE_EXPORTER*/
 _AS_STRINGS.NODE_EXPORTER = {};
 _AS_STRINGS.NODE_EXPORTER.APP_TITLE             = 'Node Exporter';
-_AS_STRINGS.NODE_EXPORTER.TAB_SETTINGS          = 'Settings';
+_AS_STRINGS.NODE_EXPORTER.TAB_GENERAL           = 'General';
 _AS_STRINGS.NODE_EXPORTER.TAB_WEB_CONFIGURATION = 'Web Configuration';
 _AS_STRINGS.NODE_EXPORTER.SECTION_CONFIGURATION = 'Configuration';
 _AS_STRINGS.NODE_EXPORTER.LABEL_LISTEN_ADDRESS  = 'Listen address';
-_AS_STRINGS.NODE_EXPORTER.BTN_RESTART           = 'Restart';
+_AS_STRINGS.NODE_EXPORTER.LABEL_CMDLINE_APPEND  = 'Extra command line flags';
 
 /* Web Configuration tab */
 _AS_STRINGS.NODE_EXPORTER.SECTION_TLS        = 'TLS';
@@ -18,3 +18,8 @@ _AS_STRINGS.NODE_EXPORTER.LABEL_RL_INTERVAL  = 'Interval';
 _AS_STRINGS.NODE_EXPORTER.HELP_RL_INTERVAL   = 'Time interval between two requests, set to 0 to disable rate limiter';
 _AS_STRINGS.NODE_EXPORTER.LABEL_RL_BURST     = 'Burst';
 _AS_STRINGS.NODE_EXPORTER.HELP_RL_BURST      = 'Permits a burst of &lt;int&gt; requests';
+
+/* Uptime */
+_AS_STRINGS.NODE_EXPORTER.LABEL_UPTIME      = 'Node Exporter uptime:';
+_AS_STRINGS.NODE_EXPORTER.STATUS_DOWN       = 'Down';
+_AS_STRINGS.NODE_EXPORTER.STATUS_RESTARTING = 'Restarting...';
