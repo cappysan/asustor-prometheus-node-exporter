@@ -31,7 +31,17 @@ fi
 # Download
 # ========
 APKG_TAR_FILE=/tmp/prometheus-node-exporter.tar.xz
-URL="https://github.com/prometheus/node_exporter/releases/download/v${APKG_PKG_SHORT_VER}/node_exporter-${APKG_PKG_SHORT_VER}.linux-amd64.tar.gz"
+# The build of the processor of the NAS
+case "$(uname -m)" in
+  x86_64)  APKG_ARCH=amd64 ;;
+  aarch64) APKG_ARCH=arm64 ;;
+  armv7l)  APKG_ARCH=armv7 ;;
+  *)
+    logger "[${WHAT}] Error: unsupported processor: $(uname -m)"
+    exit 1
+    ;;
+esac
+URL="https://github.com/prometheus/node_exporter/releases/download/v${APKG_PKG_SHORT_VER}/node_exporter-${APKG_PKG_SHORT_VER}.linux-${APKG_ARCH}.tar.gz"
 wget --progress none -O ${APKG_TAR_FILE} "${URL}" || exit 1
 
 # Replace application by new application: only the program and its license

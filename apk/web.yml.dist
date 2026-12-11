@@ -1,6 +1,6 @@
 ---
-# Template of the web configuration. The web configuration is written from this
-# template and the settings of the ADM application, cf: CONTROL/settings.py
+# Template of the web configuration: web.yml, in the package folder, is created
+# from it when missing, then edited by the ADM application, cf: CONTROL/settings.py
 #
 # Web configuration documentation:
 #
@@ -8,6 +8,10 @@
 #   https://github.com/prometheus/exporter-toolkit/blob/master/docs/web-configuration.md
 #
 tls_server_config:
+  # Certificate and key files for server to use to authenticate to client.
+  cert_file: /usr/local/AppCentral/cappysan-prometheus-node-exporter/ssl.crt
+  key_file: /usr/local/AppCentral/cappysan-prometheus-node-exporter/ssl.key
+
   # Certificate for server to use to authenticate to client.
   # Expected to be passed as a PEM encoded sequence of bytes as a string.
   #
@@ -25,10 +29,6 @@ tls_server_config:
   #
   # NOTE: If passing the client_ca inline, client_ca_file should not be specified below.
   # [ client_ca: <string> ]
-
-  # Certificate and key files for server to use to authenticate to client.
-  # cert_file: /usr/local/AppCentral/cappysan-prometheus-node-exporter/ssl.crt
-  # key_file:  /usr/local/AppCentral/cappysan-prometheus-node-exporter/ssl.key
 
   # Server policy for client authentication. Maps to ClientAuth Policies.
   # For more detail on clientAuth options:

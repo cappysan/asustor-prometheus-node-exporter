@@ -3,6 +3,9 @@
 # See https://pre-commit.com/hooks.html for more hooks
 #
 # Use `pre-commit autoupdate` to update this file.
+#
+# apk/lib: third-party Python packages shipped in the apk
+exclude: "^apk/lib/"
 repos:
   - repo: "https://github.com/pre-commit/pre-commit-hooks"
     rev: v6.0.0

@@ -9,10 +9,22 @@ cd ${APKG_PKG_DIR:-/nonexistent} || exit 1
 
 # Configuration
 # =============
-# etc/, written in the package folder from web.yml.dist and the settings of the
-# ADM application (/usr/etc/cappysan.conf, section [NODE_EXPORTER]),
-# cf: CONTROL/settings.py
+# web.yml, in the package folder: kept in /tmp during an upgrade, cf: pre-uninstall.sh
+upgrade_web=/tmp/prometheus-node-exporter-web.yml
+if test -f "${upgrade_web}"; then
+  mv -f "${upgrade_web}" ${APKG_PKG_DIR}/web.yml
+fi
+
+# web.yml: created from web.yml.dist when missing, then edited by the ADM application.
+# default, written in the package folder from the settings of the ADM application
+# (/usr/etc/cappysan.conf, section [NODE_EXPORTER]), cf: CONTROL/settings.py
 /usr/local/bin/python3 ${APKG_PKG_DIR}/CONTROL/settings.py secure
+/usr/local/bin/python3 ${APKG_PKG_DIR}/CONTROL/settings.py init || {
+  logger "[${WHAT}] Error: could not create the web configuration."
+  exit 1
+}
+chown ${APKG_USER}:root ${APKG_PKG_DIR}/web.yml
+chmod 640 ${APKG_PKG_DIR}/web.yml
 /usr/local/bin/python3 ${APKG_PKG_DIR}/CONTROL/settings.py write || {
   logger "[${WHAT}] Error: could not write the configuration."
   exit 1

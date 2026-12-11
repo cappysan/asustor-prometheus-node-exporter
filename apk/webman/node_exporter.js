@@ -53,6 +53,24 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
         });
     },
 
+    // The error message of the CGI, or else the ADM message of the error code
+    showError: function (json) {
+        var fn = this;
+        if (json && json.error_msg) {
+            AS.ARC.msgWindow.show({
+                parentWin: fn.win,
+                title:     _S('COMMON', 'WARNING'),
+                width:     500,
+                height:    200,
+                iconType:  'warn',
+                asItems:   [{ xtype: 'displayfield', value: Ext.String.htmlEncode(json.error_msg) }],
+                fbar:      [{ text: _S('COMMON', 'OK'), handler: function () { this.up('window').close(); } }]
+            });
+            return;
+        }
+        AS.ARC.util.showMsgWindow({ 5000: _S('COMMON', 'SESSION_TIMEOUT') }, json, fn.win);
+    },
+
     load: function (active) {
         var fn        = this,
             cardPanel = fn.win.down('#cardPanel');
@@ -77,7 +95,7 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
             },
             failure: function (json) {
                 fn.win.el.unmask();
-                AS.ARC.util.showMsgWindow({ 5000: _S('COMMON', 'SESSION_TIMEOUT') }, json, fn.win);
+                fn.showError(json);
             }
         });
     },
@@ -283,13 +301,13 @@ Ext.define('AS.ARC.apps.node_exporter.core', {
                     },
                     failure: function (json) {
                         fn.win.el.unmask();
-                        AS.ARC.util.showMsgWindow({ 5000: _S('COMMON', 'SESSION_TIMEOUT') }, json, fn.win);
+                        fn.showError(json);
                     }
                 });
             },
             failure: function (json) {
                 fn.win.el.unmask();
-                AS.ARC.util.showMsgWindow({ 5000: _S('COMMON', 'SESSION_TIMEOUT') }, json, fn.win);
+                fn.showError(json);
             }
         });
     },

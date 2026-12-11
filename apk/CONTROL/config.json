@@ -1,6 +1,6 @@
 {
   "general": {
-    "architecture": "x86-64",
+    "architecture": "any",
     "conflicts": [],
     "depends": [
       "python3(>=3.10.0)"
@@ -10,8 +10,8 @@
     "maintainer": "Cappysan",
     "name": "prometheus-node-exporter",
     "package": "cappysan-prometheus-node-exporter",
-    "version": "1.13.1-r28",
-    "developer": "Cappysan",
+    "version": "1.13.1-r32",
+    "developer": "prometheus.io",
     "website": "https://asustor.cappysan.dev"
   },
   "adm-desktop": {

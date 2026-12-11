@@ -1,12 +1,15 @@
 # Changelog
 
-Changes relevant to the users of Cappysan's Asustor Node Exporter APK are documented here.
+Changes relevant to the users of Cappysan's Asustor Prometheus Node Exporter APK are documented here.
 
 This project adheres to [Semantic Versioning](https://semver.org/).
 
 
-## 1.13.1-r26 - 2026-12-03
+## 1.13.1-r33 - 2026-12-11
 
-### Added
+- Changed saved preference locations.
+
+
+## 1.13.1-r26 - 2026-12-03
 
 - Changelog, and new UI.

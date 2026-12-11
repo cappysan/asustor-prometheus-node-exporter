@@ -9,7 +9,7 @@ if test -f ${APKG_PKG_DIR}/env; then
 fi
 # ------------------------------------------------------------------------------
 export PID_FILE=/var/run/prometheus-node-exporter.pid
-export WEBCONFIG_FILE=${APKG_PKG_DIR}/etc/web.yml
+export WEBCONFIG_FILE=${APKG_PKG_DIR}/web.yml
 
 case $1 in
   start)
@@ -17,7 +17,7 @@ case $1 in
     touch "${APKG_PKG_DIR}/active"
     ./CONTROL/start-hook.sh || exit 1
     # LISTEN_ADDRESS, CMDLINE_APPEND, written by the start hook
-    . ${APKG_PKG_DIR}/etc/env
+    . ${APKG_PKG_DIR}/default
     start-stop-daemon -S -b -m -p ${PID_FILE} -c ${APKG_USER}:nogroup -x "${APKG_PKG_DIR}/prometheus-node-exporter" -- \
        --web.listen-address=${LISTEN_ADDRESS} \
        --web.config.file="${WEBCONFIG_FILE}" \

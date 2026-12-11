@@ -89,17 +89,21 @@ def run(action):
 PARAMS = get_params()
 ACT = param(PARAMS, 'act')
 
-if ACT == 'get':
-    respond(get_settings())
+# An error is returned to the UI, which would otherwise wait for an answer
+try:
+    if ACT == 'get':
+        respond(get_settings())
 
-elif ACT == 'set':
-    respond(set_settings(PARAMS))
+    elif ACT == 'set':
+        respond(set_settings(PARAMS))
 
-elif ACT == 'restart':
-    respond(run(ACT))
+    elif ACT == 'restart':
+        respond(run(ACT))
 
-elif ACT == 'status':
-    respond({'success': True, 'uptime': daemon_uptime()})
+    elif ACT == 'status':
+        respond({'success': True, 'uptime': daemon_uptime()})
 
-else:
-    respond({'success': False, 'error_code': 400, 'error_msg': 'Unknown action'})
+    else:
+        respond({'success': False, 'error_code': 400, 'error_msg': 'Unknown action'})
+except Exception as e:
+    respond({'success': False, 'error_msg': '%s: %s' % (type(e).__name__, e)})

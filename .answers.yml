@@ -27,7 +27,7 @@ answers:
   - has_precommit_nitpick: False
 
   - license: "MIT"
-  - version: "1.13.1-r28"
+  - version: "1.13.1-r32"
   - version_style: "semver-rev"
   - copyright_string: "Cappysan, Julien Lecomte, and contributors"
 
@@ -51,7 +51,7 @@ answers:
 
   - apk_description: "Asustor Node Exporter"
   - has_adm_desktop: True
-  - architecture: x86-64
+  - architecture: any
 
   # Items without visible questions:
   - depends: '"python3(>=3.10.0)"'
