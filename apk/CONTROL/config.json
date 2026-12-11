@@ -10,7 +10,7 @@
     "maintainer": "Cappysan",
     "name": "prometheus-node-exporter",
     "package": "cappysan-prometheus-node-exporter",
-    "version": "1.13.1-r32",
+    "version": "1.13.1-r33",
     "developer": "prometheus.io",
     "website": "https://asustor.cappysan.dev"
   },
